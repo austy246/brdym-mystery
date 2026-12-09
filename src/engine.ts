@@ -92,6 +92,8 @@ const INDOOR: Stage = { y0: 258, y1: 346, s0: 0.78, s1: 1.05 };
 const DEEP: Stage = { y0: 288, y1: 350, s0: 0.82, s1: 1.1 };
 const STAGES: Partial<Record<BgId, Stage>> = {
   square2: OUTDOOR,
+  hospoda: { y0: 300, y1: 350, s0: 0.92, s1: 1.06 },
+  trafika: { y0: 318, y1: 350, s0: 0.98, s1: 1.06 },
   dvur: OUTDOOR,
   sbirka: DEEP,
   zbrojnice: DEEP,

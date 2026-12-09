@@ -164,7 +164,7 @@ export const locations: Record<string, Location> = {
       {
         id: 'stamgasti',
         name: 'Štamgasti',
-        rect: [50, 150, 200, 180],
+        rect: [10, 160, 165, 90],
         look: [k('Tři štamgasti: Franta, Standa a pán, jehož jméno nikdo nezná, ani on sám.')],
         talk: [
           {
@@ -199,7 +199,7 @@ export const locations: Record<string, Location> = {
       {
         id: 'hospodsky',
         name: 'Hospodský Lojza',
-        rect: [270, 120, 110, 170],
+        rect: [525, 95, 90, 100],
         look: [k('Hospodský Lojza. Tlustý, plešatý a v bílé zástěře, kterou už dávno nikdo nepral.')],
         talk: [{ talk: 'lojza' }],
         use: [loj('Pokud chcete pivo, tak řekněte, ne se mě dotýkejte.')],
@@ -207,18 +207,18 @@ export const locations: Record<string, Location> = {
       {
         id: 'tabule',
         name: 'Tabule s jídelním lístkem',
-        rect: [440, 50, 130, 100],
+        rect: [398, 95, 94, 73],
         look: [k('Pivo 9 Kč. Párek 7 Kč. Řízek: dnes ne. Rohlík: zadarmo, přeškrtnuto.')],
         use: [k('Křídu na tabuli nepřepisuju. Ještě bych tam napsal něco pravdivého.')],
       },
       {
         id: 'pipy',
         name: 'Výčep',
-        rect: [390, 170, 90, 80],
+        rect: [455, 145, 65, 45],
         look: [k('Výčep. Z jednoho kohoutku kape pivo, z druhého pivo a ze třetího něco, co už pivem snad ani není.')],
         use: [loj('Pivo ve službě? Tak to bych nedoporučoval. Ani mně.')],
       },
-      back('square', 'Ven na náměstí'),
+      back('square', 'Ven na náměstí', [284, 97, 82, 141]),
     ],
   },
 
@@ -232,7 +232,7 @@ export const locations: Record<string, Location> = {
       {
         id: 'pani',
         name: 'Paní Dvořáčková',
-        rect: [250, 110, 130, 180],
+        rect: [255, 120, 60, 96],
         look: [k('Paní Dvořáčková. Brýle, drdol a výraz člověka, který právě něco zaslechl a už to nemůže nikomu neříct.')],
         talk: [{ talk: 'pani' }],
         use: [say('pani', 'No dovolte! Tohle si nechte pro své kolegy.')],
@@ -240,7 +240,7 @@ export const locations: Record<string, Location> = {
       {
         id: 'kavovar',
         name: 'Kávovar',
-        rect: [460, 150, 100, 120],
+        rect: [505, 85, 75, 220],
         look: [k('Starý kávovar. Cedulka: „KÁVA 20 Kč. PRO ŠTAMGASTY I STAROSTU.“')],
         use: [
           {
@@ -261,14 +261,14 @@ export const locations: Record<string, Location> = {
       {
         id: 'noviny',
         name: 'Stojan s novinami',
-        rect: [40, 60, 170, 200],
+        rect: [5, 50, 190, 210],
         look: [k('Titulky: „ROHLÍK PRYČ – ZLATO V RUKOU ZLODĚJE?“ a „Jezevec ukousl starostovi kalhoty (nepotvrzeno).“')],
         use: [k('Noviny nekupuju. Jsem v nich dost.')],
       },
       {
         id: 'lizatka',
         name: 'Lízátka',
-        rect: [400, 70, 70, 60],
+        rect: [253, 100, 160, 35],
         look: [k('Sklenice s lízátky. Jedno chybí. Podezřívám paní Dvořáčkovou.')],
         use: [k('Ne. Nechci být detektiv s lízátkem. To je až v seriálech.')],
       },

@@ -1,4 +1,4 @@
-import { wrap, rep, grad, noise, person, shade, OL, ol } from '../art';
+import { wrap, rep, grad, noise, npc, shade, OL, ol } from '../art';
 
 /**
  * Vnitřek domku sběratele Ctibora Kocoura. Příšeří s teplými lampami.
@@ -199,45 +199,7 @@ ${knob(602, 224, 4.4, '#c8cdd2')}
 /* ---------------- Ctibor Kocour ---------------- */
 const collector = `
 <ellipse cx="330" cy="324" rx="50" ry="7" fill="#000" opacity=".3"/>
-${person({
-  x: 330,
-  y: 324,
-  s: 1.04,
-  coat: '#f1eee2',
-  pants: '#6a5a4a',
-  hat: 'none',
-  hairStyle: 'messy',
-  hair: '#e8e8e8',
-  glasses: true,
-  nose: 1.4,
-  mouth: 'open',
-  brows: 'normal',
-  skin: '#f2c29a',
-  tie: '#7a3b8a',
-})}
-<!-- kapsy a nářadí v plášti -->
-<g ${ol}>
-  <rect x="338" y="212" width="19" height="15" rx="2" fill="#000" opacity=".1"/><rect x="338" y="212" width="19" height="15" rx="2" fill="none"/>
-  <rect x="300" y="226" width="18" height="15" rx="2" fill="#000" opacity=".08"/><rect x="300" y="226" width="18" height="15" rx="2" fill="none"/>
-  <rect x="340" y="238" width="19" height="13" rx="2" fill="#000" opacity=".08"/><rect x="340" y="238" width="19" height="13" rx="2" fill="none"/>
-  <rect x="338" y="186" width="14" height="12" rx="2" fill="#000" opacity=".08"/><rect x="338" y="186" width="14" height="12" rx="2" fill="none"/>
-</g>
-<rect x="341" y="177" width="2.6" height="12" fill="#2a5aa8"/><rect x="345" y="175" width="2.6" height="14" fill="#c43a2a"/><rect x="349" y="178" width="2.6" height="11" fill="#2a8a4a"/>
-<path d="M345 210l6 -9 3 2 -5 9z" fill="#9aa0a6" ${ol}/>
-<path d="M346 237l3 -10 3 1 -2 10z" fill="#c8a040" ${ol}/>
-<path d="M304 226q6 -8 12 -2" stroke="#8a8e94" stroke-width="3" fill="none" stroke-linecap="round"/>
-<!-- klíče na šňůrce kolem krku -->
-<path d="M322 176Q320 210 336 232" stroke="#7a5530" stroke-width="1.6" fill="none"/>
-<circle cx="336" cy="234" r="4.4" fill="none" stroke="#9aa0a6" stroke-width="1.8"/>
-${keyShape(333, 238, 12, '#c8a040')}${keyShape(339, 238, 9, '#8a8e94')}
-<!-- klika jako vzácný exponát v ruce -->
-<g transform="translate(370 234)">
-  <circle cx="0" cy="0" r="14" fill="url(#sbglow)"/>
-  <rect x="-3" y="2" width="6" height="12" fill="#b8902c" ${ol}/>
-  <circle cx="0" cy="-3" r="9" fill="url(#sbbrass)" ${OL}/>
-  <circle cx="-3" cy="-6" r="2.6" fill="#fffbe0" opacity=".9"/>
-  <path d="M-14 -16l4 4M14 -18l-4 5M0 -23v6" stroke="#fff6b0" stroke-width="1.8" stroke-linecap="round"/>
-</g>
+${npc('kocour', 330, 324, 1.04)}
 `;
 
 export default wrap(`

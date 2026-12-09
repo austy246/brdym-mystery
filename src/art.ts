@@ -13,6 +13,7 @@ import stamgast2Url from './img/stamgast2.png?inline';
 import stamgast3Url from './img/stamgast3.png?inline';
 import trafikantkaUrl from './img/trafikantka.png?inline';
 import urednikUrl from './img/urednik.png?inline';
+import kocourUrl from './img/kocour.png?inline';
 
 export const OL = 'stroke="#1c0c30" stroke-opacity=".34" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"';
 export const ol = 'stroke="#1c0c30" stroke-opacity=".24" stroke-width=".8" stroke-linejoin="round" stroke-linecap="round"';
@@ -345,6 +346,7 @@ const NPCS = {
   stamgast3: [stamgast3Url, 74 / 176],
   trafikantka: [trafikantkaUrl, 55 / 187],
   urednik: [urednikUrl, 43 / 167],
+  kocour: [kocourUrl, 75 / 184],
 } as const;
 export type NpcId = keyof typeof NPCS;
 
