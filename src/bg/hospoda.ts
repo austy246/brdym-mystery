@@ -1,4 +1,4 @@
-import { wrap, person, rep, noise, OL, ol, checker } from '../art';
+import { wrap, npc, rep, noise, OL, ol, checker } from '../art';
 
 /**
  * HOSPODA U ROHLÍKU – vnitřek venkovské hospody.
@@ -125,9 +125,9 @@ ${rep(9, (i) => bottle(266 + i * 18, 36, ['#c23b3b', '#3a6a9a', '#e8d070', '#6a4
 
 <!-- stolek štamgastů + štamgasti -->
 <ellipse cx="150" cy="342" rx="130" ry="9" fill="#000" opacity=".24"/>
-<g transform="rotate(-6 88 300)">${person({ x: 88, y: 312, s: 0.78, hat: 'beret', hatColor: '#3a5a9a', hairStyle: 'short', hair: '#8a8a8a', coat: '#6a8a5a', pants: '#4a4a5a', skin: '#f0a888', redNose: true, brows: 'sad', mouth: 'open', nose: 1.25, tired: true, stubble: true })}</g>
-<g transform="rotate(9 152 300)">${person({ x: 152, y: 314, s: 0.76, hat: 'cap', hatColor: '#8a3a2a', hatTilt: 12, mustache: true, hair: '#4a3a2a', coat: '#8a7a5a', pants: '#3a3a4a', skin: '#e8a888', redNose: true, brows: 'sad', mouth: 'flat', nose: 1.1, tired: true })}</g>
-${person({ x: 218, y: 314, s: 0.8, flip: true, hairStyle: 'bald', beard: true, hair: '#6a5a4a', coat: '#a85a3a', pants: '#3a4a6a', skin: '#f2b090', belly: 8, redNose: true, brows: 'sad', mouth: 'open', nose: 1.3, tired: true })}
+<g transform="rotate(-6 88 300)">${npc('stamgast1', 88, 312, 0.78)}</g>
+<g transform="rotate(9 152 300)">${npc('stamgast2', 152, 314, 0.76)}</g>
+${npc('stamgast3', 218, 314, 0.8, true)}
 <path d="M30 262h232l18 20H12z" fill="url(#hbart)" ${OL}/>
 <rect x="22" y="282" width="236" height="10" fill="#8a5a2e" ${OL}/>
 <rect x="34" y="292" width="10" height="46" fill="#6d4220" ${OL}/><rect x="246" y="292" width="10" height="46" fill="#6d4220" ${OL}/>
@@ -140,7 +140,7 @@ ${mug(70, 272, 1)}${mug(116, 276, 0.4)}${mug(178, 274, 1)}${mug(229, 272, 0.7)}$
 <text x="152" y="242" text-anchor="middle" font-family="Segoe Print, Comic Sans MS, cursive" font-size="13" fill="#6b4a2a" opacity=".9">Z z z . . .</text>
 
 <!-- HOSPODSKÝ Lojza za pultem -->
-${person({ x: 322, y: 296, s: 0.95, hat: 'none', hairStyle: 'bald', hair: '#b09070', mustache: true, belly: 16, apron: '#f4f1e6', coat: '#8a3a2a', pants: '#3a3a4a', skin: '#f0a888', redNose: true, brows: 'normal', mouth: 'smile', nose: 1.2 })}
+${npc('lojza', 322, 296, 0.95)}
 ${mug(358, 227, 0.8)}
 <path d="M346 216q-9 7 -5 18l11-2z" fill="#f6f6f2" ${ol}/>
 

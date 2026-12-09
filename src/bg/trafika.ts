@@ -1,4 +1,4 @@
-import { wrap, person, checker, rep, noise, OL, ol } from '../art';
+import { wrap, npc, checker, rep, noise, OL, ol } from '../art';
 
 /**
  * TRAFIKA paní Dvořáčkové.
@@ -107,7 +107,7 @@ ${jar(460, 126, ['#4aa84a', '#a05ac8', '#e8532a', '#ffd23a', '#ff7aa8', '#3aa8e0
 <path d="M494 124h58M494 132h58" stroke="#8a7a60" stroke-width="1" stroke-dasharray="3 2"/>
 
 <!-- PANÍ DVOŘÁČKOVÁ -->
-<g transform="rotate(7 315 296)">${person({ x: 312, y: 296, s: 0.95, dress: true, apron: '#f4efd8', coat: '#c25a6a', skin: '#efc09a', hairStyle: 'bun', hair: '#8a7a6a', glasses: true, nose: 1.3, mouth: 'open', brows: 'normal' })}</g>
+<g transform="rotate(7 315 296)">${npc('trafikantka', 312, 296, 0.95)}</g>
 
 <!-- pult s vitrínou -->
 <ellipse cx="330" cy="326" rx="140" ry="9" fill="#000" opacity=".24"/>

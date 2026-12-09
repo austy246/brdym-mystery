@@ -51,7 +51,45 @@ function showMenu(): void {
     click();
     showSettings();
   };
-  menu.append(play, opts, h('div', 'year', 'Brdýmov, 1999'));
+  const help = h('button', 'btn ghost', 'Nápověda');
+  help.onclick = () => {
+    click();
+    showHelp();
+  };
+  menu.append(play, opts, help, h('div', 'year', 'Brdýmov, 1999'));
+  screen.append(menu);
+  mount(screen);
+}
+
+/* ---------------- Nápověda ---------------- */
+
+const walkthrough: string[] = [
+  '<b>Náměstí:</b> vyber <i>Použít</i> a klikni na podstavec. Najdeš útržek o šrotu.',
+  '<b>Trafika:</b> předmět Dvacetikoruna použij na kávovar. Dostaneš černou kávu.',
+  '<b>Hospoda:</b> kávu použij na štamgasty. Prozradí, že rohlík odvezlo velké auto s modrým majáčkem a žebříkem.',
+  '<b>Náměstí → ukazatel vlevo (dvůr sběratele):</b> Zapomenutý řízek použij na psa. Pak můžeš do domku.',
+  '<b>Sběratel Kocour:</b> nejdřív „Máte krásnou sbírku“ (prozradí drb o čtyřech stech klikách), pak „Víte něco o rohlíku“. Dostaneš dopis od starosty.',
+  '<b>Trafika, paní Dvořáčková:</b> zeptej se „Co se v Brdýmově povídá?“ a pak jí řekni drb o klikách. Prozradí, že starosta volal do šrotu.',
+  '<b>Obecní úřad, starosta:</b> řekni „Vím, že jste ho prodal do šrotu.“ Musíš mít útržek, dopis, svědectví z hospody i z trafiky. Dostaneš klíč od zbrojnice.',
+  '<b>Zbrojnice:</b> klikni na zakrytý předmět (stáhneš plachtu), Pepa se přizná. Pak na rohlík použij Služební průkaz. Otevře se poklopec a najdeš pekařův dopis.',
+  '<b>Konec:</b> nejlepší konec dostaneš, když zvolíš „Pepo, vrátíme ho na podstavec a nikdo se nic nedozví.“ Když Pepu zatkneš, hra skončí hůř.',
+  '<i>Zasekl jsi se? V rozhovoru s Pepou je téma „Nevím, kudy dál“, které poradí, co dál.</i>',
+];
+
+function showHelp(): void {
+  const screen = h('div', 'screen menuscreen');
+  const menu = h('div', 'menu');
+  const panel = h('div', 'panel help');
+  panel.append(h('h2', '', 'Jak vyhrát'));
+  const list = h('ol', 'steps');
+  for (const s of walkthrough) list.append(h('li', '', s));
+  panel.append(list);
+  const back = h('button', 'btn', 'Zpět');
+  back.onclick = () => {
+    click();
+    showMenu();
+  };
+  menu.append(panel, back);
   screen.append(menu);
   mount(screen);
 }

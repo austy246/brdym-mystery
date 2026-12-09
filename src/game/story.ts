@@ -82,6 +82,9 @@ export const reveal: Step[] = [
   k('Existuju i v pondělí.'),
   pepa('Jestli mě chcete zatknout, tak ať. Jen ten rohlík nenechte skončit v pile.'),
   { set: 'pepa_priznal' },
+  k('Počkat. Kdyby v tom rohlíku opravdu bylo zlato a diamanty…'),
+  pepa('…tak bychom mohli zaplatit všechny upomínky v celém Brdýmově. Vodu, světlo, plyn, i tu z roku 1997.'),
+  k('Jenže jak se dostat dovnitř? Nemáme pilu na čtyři metry železa.'),
   narr('Pepa si sedne na hasičskou helmu a mlčí. Rohlík se leskne. Na jeho spodku je plechový poklopec s nýty.'),
 ];
 
@@ -100,12 +103,15 @@ export const finale: Step[] = [
           narr(
             'Pekárna se znovu otevře a Brdýmov začne prodávat Zlatý rohlík podle receptu z dopisu. Za tři měsíce zaplatí všechny upomínky a koupí si i novou ceduli u vjezdu.',
           ),
-          { bg: 'office' },
+          { bg: 'hospoda' },
+          narr('Večer v hospodě zazvoní telefon. Lojza ho podá Patrikovi přes bar. Tak je to tu zvykem.', { sfx: 'ring' }),
           nac('Patriku! Slyšel jsem, že se v Brdýmově něco stalo s rohlíkem.'),
           k('Nic se nestalo, šéfe. Vlastně se všechno vyřešilo.'),
-          nac('Nic se nestalo! To je přesně ten typ policejní práce, který chci! Máte přidáno. Dvacet korun.'),
-          k('Měsíčně?'),
-          nac('Jednorázově. Ale s láskou.'),
+          nac('Nic se nestalo! To je přesně ten typ policejní práce, který chci! Povyšuji vás, Patriku.'),
+          k('Povýšení? A přidáte mi taky?'),
+          nac('Dvacet korun. Jednorázově. A abyste měl něco na práci: klidně si zřiďte policejní stanici rovnou v Brdýmově. Stejně tam žádná není.'),
+          k('Tak to beru. A kytku si vezmu s sebou.'),
+          nac('Ta je mrtvá, Patriku. Ale dobrá, vezměte si ji.'),
           { end: 'mercy' },
         ],
       },
@@ -144,5 +150,6 @@ export const capsule: Step[] = [
   pepa('Poklad je těsto. Můj děda to věděl. Celý život mlčel.'),
   k('Takže zlato a diamanty…'),
   pepa('Jsou v mouce.'),
+  k('A my doufali, že z toho zaplatíme dluhy celého města. Zbývá aspoň recept.'),
   ...finale,
 ];

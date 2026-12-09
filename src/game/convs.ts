@@ -135,6 +135,7 @@ export const convs: Record<string, Conversation> = {
           k('Starosta prodal rohlík do šrotu?'),
           pani('Já nic neříkám. Já jen tady stojím a poslouchám.'),
           { set: 'starosta_volal' },
+          { toast: 'Nové místo: Obecní úřad' },
         ],
       },
       {

@@ -1,4 +1,4 @@
-import { wrap, person, checker, rep, noise, OL, ol } from '../art';
+import { wrap, npc, checker, rep, noise, OL, ol } from '../art';
 
 /**
  * OBECNÍ ÚŘAD – kancelář starosty Pelikána.
@@ -115,7 +115,7 @@ ${rep(7, (i) => `<rect x="${478 + i * 13}" y="${130 + (i % 2) * 3}" width="11" h
 ${rep(3, (i) => `<circle cx="${294 + i * 36}" cy="142" r="2" fill="#e0b060"/>`)}
 
 <!-- STAROSTA Pelikán -->
-${person({ x: 330, y: 296, s: 1.0, coat: '#6a707a', pants: '#3a3e4a', tie: '#b8262e', hairStyle: 'short', hair: '#1f1a16', skin: '#f0b488', glasses: true, medals: false, brows: 'sad', mouth: 'frown', nose: 1.05, tired: false })}
+${npc('urednik', 330, 296, 1.0)}
 <path d="M314 154Q330 192 348 154" stroke="#e8c14a" stroke-width="3" fill="none" stroke-linecap="round"/>
 <path d="M314 154Q330 192 348 154" stroke="#fff4b0" stroke-width="1" fill="none" opacity=".6"/>
 <circle cx="331" cy="184" r="7" fill="url(#ugold)" ${OL}/><path d="M327 184q4-6 8 0q-4 4-8 0z" fill="#fff4b0"/>

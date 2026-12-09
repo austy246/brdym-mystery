@@ -5,6 +5,15 @@
  * výsledný „pixelový“ vzhled (256 barev, rozptyl, zrno) dělá render.ts.
  */
 
+import bodyUrl from './img/patrik-postava.png?inline';
+import nacelnikUrl from './img/nacelnik.png?inline';
+import lojzaUrl from './img/lojza.png?inline';
+import stamgast1Url from './img/stamgast1.png?inline';
+import stamgast2Url from './img/stamgast2.png?inline';
+import stamgast3Url from './img/stamgast3.png?inline';
+import trafikantkaUrl from './img/trafikantka.png?inline';
+import urednikUrl from './img/urednik.png?inline';
+
 export const OL = 'stroke="#1c0c30" stroke-opacity=".34" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"';
 export const ol = 'stroke="#1c0c30" stroke-opacity=".24" stroke-width=".8" stroke-linejoin="round" stroke-linecap="round"';
 
@@ -136,13 +145,13 @@ export function person(o: PersonOpts): string {
   const tilt = o.hatTilt ?? 0;
   let hatSvg = '';
   if (hat === 'police') {
-    hatSvg = `<g transform="translate(0 -6) rotate(${tilt} 0 -178)">
+    hatSvg = `<g transform="translate(0 -6) rotate(${tilt} 0 -178)"><g transform="translate(0 -178) scale(.78) translate(0 178)">
       <path d="M-36 -178Q-43 -204 -14 -213Q0 -217 14 -213Q43 -204 36 -178Q0 -170 -36 -178z" fill="url(#${hid})" ${OL}/>
       <path d="M-30 -186Q-34 -200 -22 -208M30 -186Q34 -200 22 -208M-8 -190Q-14 -200 -9 -210M8 -190Q14 -200 9 -210" stroke="${shade(hatC, 0.55)}" stroke-width="1.6" fill="none" opacity=".7"/>
       <path d="M-35 -185Q0 -176 35 -185L36 -177Q0 -169 -36 -177z" fill="${shade(hatC, 0.5)}" ${ol}/>
       <path d="M-23 -179Q0 -187 23 -179Q18 -171 0 -170Q-18 -171 -23 -179z" fill="#16161c" ${OL}/>
       <path d="M-16 -178Q0 -183 16 -178" stroke="#fff" stroke-opacity=".28" stroke-width="1.4" fill="none"/>
-      <circle cx="0" cy="-199" r="7.6" fill="#b8b8c0" ${OL}/><circle cx="0" cy="-199" r="4.8" fill="#8e8e9a"/><path d="M-3 -197Q0 -203 3 -197Q0 -195 -3 -197z" fill="#d8d8e0"/></g>`;
+      <circle cx="0" cy="-199" r="7.6" fill="#b8b8c0" ${OL}/><circle cx="0" cy="-199" r="4.8" fill="#8e8e9a"/><path d="M-3 -197Q0 -203 3 -197Q0 -195 -3 -197z" fill="#d8d8e0"/></g></g>`;
   } else if (hat === 'fedora') {
     hatSvg = `<g transform="rotate(${tilt} 0 -178)"><ellipse cx="0" cy="-178" rx="38" ry="7.5" fill="${shade(hatC, 0.82)}" ${OL}/>
       <path d="M-21 -180Q-22 -212 0 -212Q22 -212 21 -180z" fill="url(#${hid})" ${OL}/>
@@ -317,26 +326,38 @@ export function carpet(x0: number, x1: number, y0: number, y1: number, fill: str
  * hnědé vlasy i oči, velký bulvovitý nos, velké uši, tmavě šedá košile
  * s náprsní kapsou a vyhrnutým rukávem.
  */
+export const PLAYER_H = 172; // výška postavy ve scéně při s = 1
+export const PLAYER_ASPECT = 132 / 360;
+export const PLAYER_URL = bodyUrl;
+
 export function pankrac(x: number, y: number, s = 1, flip = false): string {
-  return person({
-    x,
-    y,
-    s,
-    flip,
-    skin: '#e58d4c',
-    hair: '#7a3a1a',
-    eyes: '#6a3018',
-    coat: '#4e4e56',
-    pants: '#2e2e36',
-    hat: 'police',
-    hatColor: '#34343c',
-    nose: 1.1,
-    head: 1.3,
-    sleeves: 'short',
-    pocket: true,
-    brows: 'normal',
-    mouth: 'open',
-  });
+  const hh = PLAYER_H * s;
+  const ww = hh * PLAYER_ASPECT;
+  return `<g transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)"><ellipse cx="0" cy="1" rx="${ww * 0.5}" ry="${6 * s}" fill="#000" opacity=".22"/><image href="${bodyUrl}" x="${-ww / 2}" y="${-hh}" width="${ww}" height="${hh}"/></g>`;
+}
+
+/** Vedlejší postavy jako hotové obrázky: [data URL, poměr šířka / výška]. */
+const NPCS = {
+  nacelnik: [nacelnikUrl, 84 / 174],
+  lojza: [lojzaUrl, 86 / 173],
+  stamgast1: [stamgast1Url, 51 / 185],
+  stamgast2: [stamgast2Url, 72 / 181],
+  stamgast3: [stamgast3Url, 74 / 176],
+  trafikantka: [trafikantkaUrl, 55 / 187],
+  urednik: [urednikUrl, 43 / 167],
+} as const;
+export type NpcId = keyof typeof NPCS;
+
+let npcSeq = 0;
+
+/** Vedlejší postava: x = střed, y = chodidla, s = měřítko jako u person(). */
+export function npc(id: NpcId, x: number, y: number, s = 1, flip = false): string {
+  const [url, aspect] = NPCS[id];
+  const hh = 184 * s;
+  const ww = hh * aspect;
+  // třída npc0–npc2 = dýchání s různým tempem (animuje render.ts), střed otáčení v chodidlech
+  const cls = `npc${npcSeq++ % 3}`;
+  return `<g transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)"><g class="${cls}" style="transform-origin:0 0"><image href="${url}" x="${-ww / 2}" y="${-hh}" width="${ww}" height="${hh}"/></g></g>`;
 }
 
 /** Hlavní postava (zachován původní název pro scény). */

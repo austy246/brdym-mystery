@@ -111,6 +111,10 @@ export const locations: Record<string, Location> = {
         rect: [6, 258, 40, 80],
         go: 'dvur',
         look: [k('Ukazatel: „Ctibor Kocour – sběratel →“. Pod tím někdo nasprejoval: „Pozor, pes.“')],
+        gate: {
+          ok: flag('svedci'),
+          fail: [k('Za město se zatím nepotáhnu. Nejdřív musím zjistit, co se v noci dělo tady.')],
+        },
       },
       {
         id: 'door_hospoda',
@@ -142,6 +146,10 @@ export const locations: Record<string, Location> = {
         name: 'Obecní úřad',
         rect: [549, 210, 36, 52],
         go: 'urad',
+        gate: {
+          ok: flag('starosta_volal'),
+          fail: [k('Úřad má zavřeno. A já zatím nevím, na co bych se starosty ptal.')],
+        },
       },
     ],
   },
@@ -183,6 +191,7 @@ export const locations: Record<string, Location> = {
             k('Modrý majáček a žebřík. Hasičské auto?'),
             stam('Může být. Nebo kombajn.'),
             { set: 'svedci' },
+            { toast: 'Nové místo: Dvůr sběratele' },
             k('Už jsou střízliví. Škoda, že jim to vydrží tak do oběda.'),
           ],
         },
@@ -335,7 +344,10 @@ export const locations: Record<string, Location> = {
         go: 'sbirka',
         gate: {
           ok: flag('pes_ok'),
-          fail: [k('Pes po mně vyjel hned, jak jsem udělal krok. Bez nějakého důvodu se k domu nedostanu.')],
+          fail: [
+            k('Pes po mně vyjel hned, jak jsem udělal krok. Takhle se k domu nedostanu.'),
+            k('Potřebuju ho nějak uklidnit. Třeba nějakým jídlem.'),
+          ],
         },
       },
       {

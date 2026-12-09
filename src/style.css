@@ -109,6 +109,10 @@ html, body {
   border-radius: 8px;
 }
 .panel h2 { margin: 0; text-align: center; color: #f0c869; font-family: Georgia, serif; }
+.panel.help { width: min(94%, 42rem); max-height: 78%; gap: .6rem; padding: 1rem 1.4rem; }
+.help .steps { margin: 0; padding-left: 1.8rem; overflow-y: auto; font-size: clamp(.72rem, 1.6vw, .95rem); line-height: 1.35; }
+.help .steps li { margin-bottom: .4rem; }
+.help .steps b { color: #f0c869; }
 .row { display: flex; flex-direction: column; gap: .35rem; }
 .row label { display: flex; justify-content: space-between; font-size: 1.05rem; }
 .row output { color: #f0c869; }
@@ -116,8 +120,39 @@ input[type="range"] { width: 100%; accent-color: #f0c869; }
 
 /* ---- Scéna ---- */
 .stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
-.scene { position: absolute; inset: 0; }
+.scene { position: absolute; inset: 0; overflow: hidden; }
 .scene svg, .scene canvas { width: 100%; height: 100%; display: block; }
+/* ---- Hlavní postava ---- */
+.player {
+  position: absolute; display: none; pointer-events: none;
+  transform: translateX(-50%); transform-origin: 50% 100%;
+}
+.player img {
+  display: block; height: 100%; width: auto; position: relative;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 0 transparent);
+}
+.player.flip img { transform: scaleX(-1); }
+.player::before {
+  content: ''; position: absolute; left: 50%; bottom: -2%; width: 90%; height: 9%;
+  transform: translateX(-50%); background: rgba(0,0,0,.25); border-radius: 50%;
+}
+.player img { animation: idle 1.6s ease-in-out infinite alternate; }
+.player.flip img { animation-name: idleflip; }
+@keyframes idle { to { transform: scale(1.012, 1.025); } }
+@keyframes idleflip { from { transform: scaleX(-1); } to { transform: scaleX(-1) scale(1.012, 1.025); } }
+.player.walking img { animation: sway .36s ease-in-out infinite alternate; }
+.player.walking.flip img { animation-name: swayflip; }
+@keyframes sway { from { transform: rotate(-3.5deg) scale(1, .975); } to { transform: rotate(3.5deg) scale(1, 1.015); } }
+@keyframes swayflip { from { transform: scaleX(-1) rotate(-3.5deg) scale(1, .975); } to { transform: scaleX(-1) rotate(3.5deg) scale(1, 1.015); } }
+.scene img.still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+/* ---- Jízda: nekonečně se opakující krajina ---- */
+.scene .loop { position: absolute; inset: 0; display: none; width: max-content; height: 100%; animation: roll 7s linear infinite; }
+.scene .loop img { height: 100%; width: auto; flex: none; display: block; }
+@keyframes roll { to { transform: translateX(-50%); } }
+.scene .stage-clip { overflow: hidden; }
+.scene img.carimg { position: absolute; display: none; left: 27%; bottom: 6%; width: 44%; height: auto; animation: carbump .45s ease-in-out infinite alternate; }
+@keyframes carbump { from { transform: translateY(0) rotate(-.4deg); } to { transform: translateY(-1.2%) rotate(.4deg); } }
 canvas.pixel { image-rendering: auto; object-fit: cover; }
 .car { animation: bump .5s ease-in-out infinite alternate; }
 @keyframes bump { to { transform: translateY(-3px); } }

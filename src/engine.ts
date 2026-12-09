@@ -4,7 +4,7 @@ import { speakers } from './speakers';
 import { voiceKey } from './voice';
 import { backgrounds } from './backgrounds';
 import { pixelView } from './render';
-import { patrik } from './art';
+import { PLAYER_ASPECT, PLAYER_H, PLAYER_URL } from './art';
 import { items, itemIcon } from './game/items';
 import { locations } from './game/locations';
 import { convs } from './game/convs';
@@ -77,7 +77,27 @@ const REPLIES = [
 const AFTER = ['Díky, to mi pomohlo. Asi ne.', 'Aha. To jsem potřeboval slyšet.', 'Budu o tom přemýšlet. Nahlas.', 'Děkuju. Hezký den.'];
 const pick = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)];
 
-const WALK_Y: Partial<Record<BgId, [number, number]>> = { square2: [272, 346], dvur: [272, 346] };
+/** Scény, které jsou hotový obrázek (zobrazí se ostře, bez pixelového filtru). */
+const STILLS: Partial<Record<BgId, string>> = { office: 'kancelar.jpg', square: 'namesti.jpg', square2: 'namesti.jpg' };
+
+/** Kde se dá chodit (y od–do) a jak velký je Patrik zadaný pro okraj dál / blíž. */
+interface Stage {
+  y0: number;
+  y1: number;
+  s0: number;
+  s1: number;
+}
+const OUTDOOR: Stage = { y0: 272, y1: 346, s0: 0.46, s1: 0.86 };
+const INDOOR: Stage = { y0: 258, y1: 346, s0: 0.78, s1: 1.05 };
+const DEEP: Stage = { y0: 288, y1: 350, s0: 0.82, s1: 1.1 };
+const STAGES: Partial<Record<BgId, Stage>> = {
+  square2: OUTDOOR,
+  dvur: OUTDOOR,
+  sbirka: DEEP,
+  zbrojnice: DEEP,
+  zbrojnice2: DEEP,
+};
+const stageOf = (bg: BgId): Stage => STAGES[bg] ?? INDOOR;
 
 const ENDINGS: Record<Ending, { banner: string; cls: string }> = {
   bad: { banner: 'ŠPATNÝ KONEC', cls: 'bad' },
@@ -104,7 +124,11 @@ export class Engine implements Game {
   // DOM
   readonly screen = h('div', 'screen game cut');
   private scene = h('div', 'scene');
-  private view = pixelView();
+  private view = pixelView(480);
+  private player = h('div', 'player');
+  private still = document.createElement('img');
+  private loop = h('div', 'loop');
+  private carImg = document.createElement('img');
   private invPanel = h('div', 'invpanel');
   private px = 120;
   private py = 330;
@@ -127,7 +151,25 @@ export class Engine implements Game {
 
   constructor(private onMenu: () => void) {
     const stage = h('div', 'stage');
-    this.scene.append(this.view.el);
+    const sprite = h('img');
+    sprite.src = PLAYER_URL;
+    sprite.alt = '';
+    sprite.draggable = false;
+    this.player.append(sprite);
+    this.still.className = 'still';
+    this.still.alt = '';
+    this.still.draggable = false;
+    this.loop.append(h('img'), h('img'));
+    this.loop.querySelectorAll('img').forEach((im) => {
+      im.src = `${import.meta.env.BASE_URL}img/jizda.jpg`;
+      im.alt = '';
+      im.draggable = false;
+    });
+    this.carImg.src = `${import.meta.env.BASE_URL}img/auto.png`;
+    this.carImg.className = 'carimg';
+    this.carImg.alt = '';
+    this.carImg.draggable = false;
+    this.scene.append(this.view.el, this.still, this.loop, this.carImg, this.player);
     this.hots.addEventListener('click', (e) => {
       if (e.target !== this.hots || this.mode !== 'explore' || this.queue.length || this.awaitClick) return;
       const r = this.hots.getBoundingClientRect();
@@ -166,6 +208,7 @@ export class Engine implements Game {
     const text = h('div', 'text');
     text.append(this.who, this.msg, this.more, this.choices);
     this.portrait.src = `${import.meta.env.BASE_URL}img/patrik-portret.png`;
+    this.portrait.className = 'portrait';
     this.portrait.alt = '';
     this.portrait.draggable = false;
     this.bar.append(this.portrait, this.status, text, ctrl);
@@ -237,7 +280,21 @@ export class Engine implements Game {
 
   private setScene(bg: BgId): void {
     this.bgNow = bg;
-    this.view.set(backgrounds[bg], () => (this.showPlayer ? this.playerSvg() : ''));
+    const still = STILLS[bg];
+    const drive = bg === 'car';
+    this.still.style.display = still ? 'block' : 'none';
+    this.loop.style.display = drive ? 'flex' : 'none';
+    this.carImg.style.display = drive ? 'block' : 'none';
+    this.view.el.style.visibility = still || drive ? 'hidden' : 'visible';
+    if (drive) {
+      this.view.stop(); // krajina i auto jsou obrázky, hýbou se v CSS
+    } else if (still) {
+      this.still.src = `${import.meta.env.BASE_URL}img/${still}`;
+      this.view.stop();
+    } else {
+      this.view.set(backgrounds[bg]);
+    }
+    this.placePlayer();
   }
 
   private renderMode(): void {
@@ -251,7 +308,7 @@ export class Engine implements Game {
     this.mode = 'explore';
     this.renderMode();
     this.walkId++;
-    this.px = 110;
+    this.px = 420;
     this.py = 332;
     this.face = 1;
     this.showPlayer = true;
@@ -341,14 +398,25 @@ export class Engine implements Game {
 
   /* ---------------- Chůze hlavní postavy ---------------- */
 
-  private playerSvg(): string {
-    const [, y1] = WALK_Y[this.bgNow] ?? [250, 346];
-    const s = 0.46 + 0.4 * Math.max(0, Math.min(1, (this.py - 250) / (y1 - 250)));
-    return patrik(this.px, this.py, s, { flip: this.face < 0 });
+  /** Postava je samostatný ostrý obrázek nad scénou; při chůzi se kolébá. */
+  private placePlayer(walking = false): void {
+    const el = this.player;
+    el.style.display = this.showPlayer ? 'block' : 'none';
+    if (!this.showPlayer) return;
+    const st = stageOf(this.bgNow);
+    const s = st.s0 + (st.s1 - st.s0) * Math.max(0, Math.min(1, (this.py - st.y0) / (st.y1 - st.y0)));
+    const hh = PLAYER_H * s;
+    el.style.left = `${(this.px / 640) * 100}%`;
+    el.style.top = `${((this.py - hh) / 360) * 100}%`;
+    el.style.height = `${(hh / 360) * 100}%`;
+    el.style.aspectRatio = String(PLAYER_ASPECT);
+    el.style.zIndex = String(Math.round(this.py));
+    el.classList.toggle('walking', walking);
+    el.classList.toggle('flip', this.face < 0);
   }
 
   private clampWalk(x: number, y: number): [number, number] {
-    const [y0, y1] = WALK_Y[this.bgNow] ?? [252, 346];
+    const { y0, y1 } = stageOf(this.bgNow);
     return [Math.max(30, Math.min(610, x)), Math.max(y0, Math.min(y1, y))];
   }
 
@@ -376,7 +444,7 @@ export class Engine implements Game {
       if (dist < 3) {
         this.px = tx;
         this.py = ty;
-        this.view.refresh();
+        this.placePlayer(false);
         then?.();
         return;
       }
@@ -384,11 +452,7 @@ export class Engine implements Game {
       this.px += (dx / dist) * m;
       this.py += (dy / dist) * m;
       if (Math.abs(dx) > 2) this.face = dx > 0 ? 1 : -1;
-      acc += dt;
-      if (acc > 0.07) {
-        acc = 0;
-        this.view.refresh();
-      }
+      this.placePlayer(true);
       requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -465,6 +529,7 @@ export class Engine implements Game {
         this.mode = 'cut';
         this.walkId++;
         this.showPlayer = false;
+        this.placePlayer();
         this.renderMode();
         this.setScene(s.bg);
       } else if ('go' in s) {

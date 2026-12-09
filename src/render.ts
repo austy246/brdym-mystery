@@ -13,6 +13,9 @@ const ANIM_CSS: Array<[string, string]> = [
   ['.dashes', 'dash .5s linear infinite'],
   ['.cloud1', 'drift 40s linear infinite alternate'],
   ['.cloud2', 'drift 55s linear infinite alternate-reverse'],
+  ['.npc0', 'breathe 1.5s ease-in-out infinite alternate'],
+  ['.npc1', 'breathe 1.9s ease-in-out infinite alternate'],
+  ['.npc2', 'breathe 1.7s ease-in-out infinite alternate-reverse'],
 ];
 
 function prepare(svg: string, t: number | null, overlay = ''): string {
@@ -25,7 +28,7 @@ function prepare(svg: string, t: number | null, overlay = ''): string {
   if (t !== null) {
     const css =
       `@keyframes bump{to{transform:translateY(-3px)}}@keyframes scroll{to{transform:translateX(-120px)}}` +
-      `@keyframes dash{to{stroke-dashoffset:-74}}@keyframes drift{to{transform:translateX(90px)}}` +
+      `@keyframes dash{to{stroke-dashoffset:-74}}@keyframes drift{to{transform:translateX(90px)}}@keyframes breathe{to{transform:scale(1.012,1.03)}}` +
       ANIM_CSS.map(([sel, a]) => `${sel}{animation:${a};animation-play-state:paused;animation-delay:-${t.toFixed(2)}s}`).join('');
     s = s.replace(/(<svg[^>]*>)/, `$1<style>${css}</style>`);
   }
@@ -136,7 +139,7 @@ export function pixelView(width = 320): PixelView {
       token++;
       cur = svg;
       overlayFn = overlay ?? null;
-      animated = /class="(?:car|poles|dashes|cloud1)"/.test(svg);
+      animated = /class="(?:car|poles|dashes|cloud1|npc\d)"/.test(svg);
       t0 = performance.now();
       render();
       if (animated) timer = window.setInterval(render, 110);
